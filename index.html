@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日養生操</title>
+<meta name="claude:search" content="一個廣東話嘅長者養生運動小程式：有會郁嘅公仔示範八段錦，配中國風音樂，仲可以跟住節拍踏步。每次做完可以開紅包、收集八張福卡、升稱號，頂部有黃曆。紅色同金色嘅喜慶設計。A Cantonese Baduanjin qigong and marching app for older adults with an animated demonstrator, pentatonic music, red packet rewards and a collectible blessing card set.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700;900&family=Noto+Serif+HK:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1d0c0c);--card:light-dark(#fff4ee,#2e1414);--ink:light-dark(#2b1210,#fdeee6);--soft:light-dark(#7a4c42,#d9b3a6);
+--red:#c8102e;--red2:#9e0b22;--gold:#f2c14e;--gold2:#ffe08a;--line:light-dark(#f3d6cb,#4a2222);--warn:light-dark(#a1121f,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:20px/1.6 "Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.serif{font-family:"Noto Serif HK","Songti TC","PMingLiU",serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{background:var(--red);color:#fff;padding:18px 0 26px}
+h1{font:900 clamp(34px,7vw,50px)/1.1 "Noto Serif HK",serif;margin:6px 0}
+h2{font:900 28px/1.25 "Noto Serif HK",serif;margin:0 0 12px}
+p{margin:0 0 12px}
+.sub{color:var(--soft)}
+button{font:inherit;font-weight:700;border:0;border-radius:18px;min-height:64px;padding:12px 20px;cursor:pointer;color:inherit;background:var(--card)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.gold{display:block;width:100%;background:linear-gradient(#ffd76a,#f2b632);color:#6b0a14;font-size:28px;font-weight:900;min-height:84px;box-shadow:0 5px 0 #b5801b}
+.gold:active{transform:translateY(3px);box-shadow:0 2px 0 #b5801b}
+.redbtn{display:block;width:100%;background:var(--red);color:#fff;font-size:24px;min-height:76px}
+.ghost{background:transparent;border:3px solid var(--line);font-weight:700}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 150px}
+.card{background:var(--card);border-radius:24px;padding:20px;margin:18px 0}
+.hide{display:none!important}
+.center{text-align:center}
+.note{font-size:16px;color:var(--soft)}
+/* hero */
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+.cal{background:#fff;color:#2b1210;border-radius:18px;overflow:hidden;text-align:center;box-shadow:0 6px 0 var(--red2)}
+.cal .hd{background:var(--red2);color:var(--gold2);font-weight:700;padding:6px 8px;font-size:18px}
+.cal .dn{font:900 clamp(64px,16vw,96px)/1 "Noto Serif HK",serif;color:var(--red);margin-top:6px}
+.cal .lu{font-size:18px;color:#7a4c42}
+.cal .yj{display:grid;grid-template-columns:1fr 1fr;border-top:2px dashed #f0c9bd;margin-top:8px;font-size:17px;line-height:1.4}
+.cal .yj div{padding:8px 6px}
+.cal .yj b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;margin-bottom:2px;font-family:"Noto Serif HK",serif}
+.stage{display:block;width:100%;height:auto}
+.hello{font-size:22px;margin:14px 0 12px}
+.cred{font-size:16px;color:#ffd9d0;margin-top:10px;text-align:center}
+/* options */
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:16px;border:3px solid var(--line);background:var(--bg)}
+.opt b{font:900 24px/1.2 "Noto Serif HK",serif;color:var(--red)}
+.opt span{font-weight:400;font-size:17px;color:var(--soft)}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+/* cards collection */
+.fu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fu div{aspect-ratio:3/4;border-radius:14px;display:grid;place-items:center;font:900 clamp(34px,8vw,48px)/1 "Noto Serif HK",serif;border:3px dashed var(--line);color:var(--line)}
+.fu div.got{background:var(--red);border:3px solid var(--gold);color:var(--gold2)}
+.stat{font:900 44px/1 "Noto Serif HK",serif;color:var(--red)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.day b{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:3px solid var(--line);font-size:19px;margin:4px auto;width:100%;max-width:54px}
+.day.done b{background:var(--red);border-color:var(--gold);color:var(--gold2);font-family:"Noto Serif HK",serif}
+.day.today b{border-color:var(--gold);border-width:4px}
+.day small{display:block;font-size:14px;color:var(--soft);line-height:1.2}
+.bar{height:24px;border-radius:12px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#e8452c);border-radius:12px}
+input{font:inherit;font-size:24px;min-height:60px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 14px;width:100%}
+.warn{border:3px solid var(--warn);color:var(--warn);border-radius:16px;padding:10px 14px;font-size:18px;margin:12px 0}
+/* session */
+.sess{background:var(--red);color:#fff;min-height:100%}
+.sbar{display:flex;gap:10px;align-items:center;padding-top:12px}
+.sbar button{min-height:52px;padding:6px 14px;font-size:18px;background:rgba(255,255,255,.15);color:#fff}
+.prog{display:flex;gap:5px;flex:1}.prog i{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.25)}.prog i.on{background:var(--gold)}
+.mv{font:900 clamp(30px,7vw,44px)/1.15 "Noto Serif HK",serif;color:var(--gold2);margin:10px 0 2px}
+.cue{font-size:clamp(24px,5.5vw,32px);font-weight:900;min-height:2.6em;margin:4px 0;line-height:1.3}
+.clock{display:flex;align-items:baseline;gap:8px;justify-content:center;font:900 64px/1 "Noto Serif HK",serif;color:var(--gold2)}
+.clock small{font:700 20px "Noto Sans HK",sans-serif;color:#ffd9d0}
+.tipbox{background:rgba(0,0,0,.18);border-radius:16px;padding:12px 16px;font-size:18px;margin:10px 0}
+.sess .warn{border-color:#ffd0c8;color:#ffe3dd}
+.sess .ghost{border-color:rgba(255,255,255,.35);color:#fff}
+/* red packet */
+.pk{position:relative;width:min(300px,80vw);aspect-ratio:3/4.2;margin:20px auto;border-radius:22px;background:linear-gradient(#d8182f,#a80c1f);box-shadow:0 12px 30px rgba(120,0,0,.35);overflow:hidden}
+.pk .flap{position:absolute;left:-10%;right:-10%;top:-30%;height:62%;background:#e3263b;border-radius:0 0 50% 50%;box-shadow:0 4px 0 rgba(0,0,0,.12);transition:transform .7s ease}
+.pk .open{position:absolute;left:50%;top:32%;transform:translate(-50%,0);width:110px;height:110px;border-radius:50%;background:linear-gradient(#ffe08a,#e8a923);color:#7a0a16;font:900 52px/110px "Noto Serif HK",serif;padding:0;min-height:0;box-shadow:0 5px 0 #a8731a;z-index:2}
+.pk .lbl{position:absolute;bottom:16%;left:0;right:0;text-align:center;color:var(--gold2);font-size:20px}
+.pk.opened .flap{transform:translateY(-75%)}.pk.opened .open{display:none}
+.prize{position:absolute;inset:14% 10% auto;background:#fff;color:#2b1210;border-radius:14px;text-align:center;padding:14px 10px;transform:translateY(120%);transition:transform .8s ease .2s}
+.pk.opened .prize{transform:none}
+.prize .ch{font:900 76px/1 "Noto Serif HK",serif;color:var(--red)}
+.prize .ph{font:900 22px/1.3 "Noto Serif HK",serif}
+.prize .pt{color:#b5801b;font-weight:900;font-size:20px}
+@media (prefers-reduced-motion:reduce){.pk .flap,.prize{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<section id="home">
+  <div class="band">
+    <div class="wrap">
+      <h1>每日養生操</h1>
+      <div class="top">
+        <div class="cal">
+          <div class="hd" id="calHd"></div>
+          <div class="dn" id="calDay"></div>
+          <div class="lu" id="calLunar"></div>
+          <div class="yj">
+            <div><b style="background:#2f8f4e">宜</b><br><span id="yi"></span></div>
+            <div><b style="background:#555">忌</b><br><span id="ji"></span></div>
+          </div>
+        </div>
+        <svg class="stage" id="heroFig" viewBox="0 0 200 220" role="img" aria-label="公仔示範八段錦：兩手托天"></svg>
+      </div>
+      <p class="hello" id="hello"></p>
+      <button class="gold" id="quickBtn">今日只要 3 分鐘</button>
+      <p class="cred">八段錦係國家體育總局推廣嘅健身氣功，好多公園都有人做。</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="opts">
+      <button class="opt" data-start="full"><b>八段錦全套</b><span>八個動作，大約 9 分鐘</span></button>
+      <button class="opt" data-start="dance"><b>跟音樂踏步</b><span>好似跳廣場舞，3 分鐘</span></button>
+      <button class="opt" id="walkOpt"><b>散步打卡</b><span>行街買餸都計</span></button>
+    </div>
+
+    <div class="card">
+      <h2>八福收集</h2>
+      <p class="sub">每次做完開一封紅包，集齊八張有驚喜！</p>
+      <div class="fu" id="fuGrid"></div>
+      <div class="row" style="margin-top:16px;align-items:end">
+        <div><div class="stat" id="fuPts">0</div><div class="sub">福氣值</div></div>
+        <div><div class="stat" id="title" style="font-size:32px"></div><div class="sub" id="titleNext"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>今個星期</h2>
+      <div class="week" id="week"></div>
+      <div class="row" style="margin-top:14px;align-items:end">
+        <div><div class="stat" id="wkMin">0</div><div class="sub">分鐘（目標 150）</div></div>
+        <div><div class="stat" id="wkDays">0</div><div class="sub">日做咗運動</div></div>
+      </div>
+      <div class="bar"><i id="wkBar" style="width:0"></i></div>
+    </div>
+
+    <div class="card" id="walkCard">
+      <h2>散步打卡</h2>
+      <p class="sub">飯後行十分鐘，對身體好好。</p>
+      <div class="row">
+        <button data-walk="10">+10 分鐘</button><button data-walk="20">+20 分鐘</button><button data-walk="30">+30 分鐘</button>
+      </div>
+      <p style="margin-top:12px">今日行咗 <b id="walkToday">0</b> 分鐘
+        <button class="ghost" id="walkUndo" style="min-height:48px;padding:4px 14px;font-size:17px;margin-left:8px">減返 10</button></p>
+    </div>
+
+    <div class="card">
+      <h2>設定</h2>
+      <label for="nameIn">點樣稱呼你？</label>
+      <input id="nameIn" maxlength="12" placeholder="例如：陳太">
+      <p style="margin:14px 0 6px">難度</p>
+      <div class="row" id="lvlBtns"><button data-lvl="0">輕鬆</button><button data-lvl="1">普通</button><button data-lvl="2">加強</button></div>
+      <p class="note" style="margin-top:12px" id="syncNote">紀錄會留喺呢部機度。</p>
+    </div>
+    <div style="height:30px"></div>
+  </div>
+</section>
+
+<!-- CHECK-IN -->
+<section id="check" class="hide">
+  <div class="wrap" style="padding-top:24px">
+    <h1>今日身體點呀？</h1>
+    <p class="sub">做之前問吓自己。</p>
+    <div style="display:grid;gap:14px;margin-top:20px">
+      <button class="gold" data-feel="good">好好，開始！</button>
+      <button data-feel="meh" style="min-height:80px;font-size:24px">一般般，做輕鬆啲</button>
+      <button class="ghost" data-feel="bad" style="min-height:80px;font-size:24px">唔係幾舒服</button>
+    </div>
+    <button class="ghost" style="margin-top:24px" data-go="home">返回</button>
+  </div>
+</section>
+
+<!-- REST -->
+<section id="rest" class="hide">
+  <div class="wrap" style="padding-top:24px">
+    <h1>今日休息吓啦</h1>
+    <div class="card">
+      <p>身體唔舒服，休息都係養生。飲杯暖水，早啲瞓。</p>
+      <p>唔舒服持續幾日，或者有胸口痛、頭暈，請睇醫生。緊急情況打 <b>999</b>。</p>
+    </div>
+    <button class="redbtn" data-go="home">返主頁</button>
+  </div>
+</section>
+
+<!-- SESSION -->
+<section id="sess" class="hide sess">
+  <div class="wrap" style="padding-bottom:28px">
+    <div class="sbar">
+      <div class="prog" id="prog"></div>
+      <button id="musicBtn">音樂：開</button>
+      <button id="pauseBtn">暫停</button>
+    </div>
+    <div class="mv" id="mvName"></div>
+    <p id="mvWhy" style="color:#ffd9d0;margin:0"></p>
+    <svg class="stage" id="sessFig" viewBox="0 0 200 220" style="max-height:44vh;margin:0 auto" role="img" aria-label="示範動作嘅公仔"></svg>
+    <div class="cue center" id="cue"></div>
+    <div class="clock"><span id="left">0</span><small>秒</small></div>
+    <div class="tipbox" id="mvTip"></div>
+    <div class="warn hide" id="mvWarn"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost" id="skipBtn">跳過呢個</button>
+      <button class="ghost" id="quitBtn">今日停喺度</button>
+    </div>
+    <p class="note center" style="color:#ffd9d0;margin-top:12px">胸口痛、頭暈、好喘：即刻停，坐低休息。</p>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="fb" class="hide">
+  <div class="wrap" style="padding-top:24px">
+    <h1 id="fbTitle">做完喇！</h1>
+    <p class="sub" id="fbSub"></p>
+    <div class="card">
+      <h2>今日覺得點？</h2>
+      <div style="display:grid;gap:12px">
+        <button data-fb="easy" style="min-height:76px;font-size:24px;background:var(--bg)">太易喇</button>
+        <button class="redbtn" data-fb="ok">啱啱好</button>
+        <button data-fb="hard" style="min-height:76px;font-size:24px;background:var(--bg)">有啲辛苦</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RED PACKET -->
+<section id="packet" class="hide">
+  <div class="wrap center" style="padding-top:20px">
+    <h1 id="pkTitle">送你一封紅包！</h1>
+    <div class="pk" id="pk">
+      <div class="prize">
+        <div class="ch" id="pzCh"></div>
+        <div class="ph" id="pzPh"></div>
+        <div class="pt" id="pzPt"></div>
+      </div>
+      <div class="flap"></div>
+      <button class="open" id="openBtn" aria-label="開紅包">開</button>
+      <div class="lbl" id="pkLbl">撳一下開紅包</div>
+    </div>
+    <div id="after" class="hide">
+      <p id="pkMsg" style="font-size:22px;font-weight:700"></p>
+      <div class="card" style="text-align:left"><h2>養生小貼士</h2><p id="pkTip" style="margin:0"></p></div>
+      <button class="redbtn" data-go="home">返主頁</button>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const LS='mumfit1';
+let S={name:'',level:1,log:{},fu:0,cards:[],round:0};
+try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.log)S=Object.assign(S,s)}catch(e){}
+if(!Array.isArray(S.cards))S.cards=[];
+
+/* ---------- moves ---------- */
+const P0={la:10,ra:10,le:0,re:0,sq:0,lean:0,bow:0,lift:0,head:0,kl:0,kr:0};
+const M={
+ m1:{n:'兩手托天理三焦',w:'伸展成個身，舒筋活絡',ph:2600,k:[{la:12,ra:12,le:20,re:20,s:'雙手喺小腹前交叉'},{la:176,ra:176,s:'吸氣，雙手慢慢向上托'},{la:176,ra:176,s:'停一停，伸長身體'},{la:12,ra:12,le:20,re:20,s:'呼氣，雙手慢慢放低'}],t:'坐住都做得。手舉到舒服嘅高度就得，膊頭痛唔使舉盡。'},
+ m2:{n:'左右開弓似射鵰',w:'打開心胸，練手臂',ph:2600,b:{sq:8},k:[{la:35,ra:35,le:110,re:110,s:'雙手提到胸前'},{la:90,ra:82,le:0,re:150,s:'左手推出去，好似拉弓'},{la:35,ra:35,le:110,re:110,s:'收返嚟胸前'},{la:82,ra:90,le:150,re:0,s:'換右手推出去'}],t:'雙腳打開少少，膝頭微微屈就得，唔使紮低馬。坐住做都得。'},
+ m3:{n:'調理脾胃須單舉',w:'一手托天一手按地',ph:2600,k:[{la:15,ra:15,s:'雙手放低'},{la:176,ra:12,s:'左手向上托，右手向下按'},{la:15,ra:15,s:'慢慢收返'},{la:12,ra:176,s:'換右手向上托'}],t:'手向上托嗰陣吸氣，放低呼氣。'},
+ m4:{n:'五勞七傷往後瞧',w:'鬆吓頸膊',ph:2800,b:{la:22,ra:22},k:[{head:0,s:'企直，望前面'},{head:-8,s:'慢慢轉頭望左後面'},{head:0,s:'轉返嚟'},{head:8,s:'慢慢轉頭望右後面'}],t:'慢慢轉，轉到舒服就停，頸唔好用力扭。'},
+ m5:{n:'搖頭擺尾去心火',w:'郁吓腰，放鬆心情',ph:2800,b:{sq:12,la:24,ra:24,le:55,re:55},k:[{lean:0,s:'雙手放喺大髀，微微屈膝'},{lean:-14,s:'身體慢慢擺向左'},{lean:0,s:'返中間'},{lean:14,s:'再慢慢擺向右'}],t:'屈膝少少就得。膝頭痛就坐喺椅度，淨係擺上身。',x:'膝頭唔舒服就坐住做。'},
+ m6:{n:'兩手攀足固腎腰',w:'伸展腰背（長者版）',ph:3000,k:[{la:176,ra:176,s:'雙手慢慢向上舉'},{la:12,ra:12,bow:20,s:'慢慢彎腰，手掃到膝頭就得'},{la:12,ra:12,bow:0,s:'慢慢企返直'}],t:'長者版：彎到膝頭就停，唔使掂腳趾。',x:'有高血壓、頭暈或者骨質疏鬆：唔好彎腰，改做雙手叉腰，輕輕向後伸。'},
+ m7:{n:'攢拳怒目增氣力',w:'練手力，精神啲',ph:2200,b:{sq:8},k:[{la:22,ra:22,le:125,re:125,s:'雙手握拳放腰間'},{la:90,ra:22,le:0,re:125,s:'左拳慢慢打出去，瞪大眼'},{la:22,ra:22,le:125,re:125,s:'收拳'},{la:22,ra:90,le:125,re:0,s:'換右拳打出去'}],t:'慢慢出拳，唔使大力。打出去嗰陣呼氣。'},
+ m8:{n:'背後七顛百病消',w:'練小腿，行路穩陣啲',ph:1800,k:[{lift:0,s:'扶住椅背，企直'},{lift:12,s:'慢慢踮高腳跟'},{lift:0,s:'輕輕放低，唔好震'}],t:'一定要扶住椅背或者枱。放低要輕力。',x:'一定要扶住嘢做。'},
+ end:{n:'收勢',w:'調勻呼吸',ph:3200,b:{la:18,ra:18,le:70,re:70},k:[{s:'雙手放喺肚臍，慢慢吸氣'},{s:'慢慢呼氣，放鬆全身'}],t:'做完喇！感受吓身體暖暖哋。'},
+ d1:{n:'踏步熱身',w:'跟住節拍踏步',ph:560,b:{la:20,ra:20},k:[{s:'左、右、左、右'},{kl:20,la:10,ra:38,s:'左、右、左、右'},{s:'左、右、左、右'},{kr:20,la:38,ra:10,s:'左、右、左、右'}],t:'扶住椅背踏都得。腳唔使提好高。',dance:1},
+ d2:{n:'踏步拍手',w:'踏步，手喺前面拍',ph:560,k:[{la:40,ra:40,le:95,re:95,s:'踏步，拍手！'},{kl:18,la:55,ra:55,le:60,re:60,s:'踏步，拍手！'},{la:40,ra:40,le:95,re:95,s:'踏步，拍手！'},{kr:18,la:55,ra:55,le:60,re:60,s:'踏步，拍手！'}],t:'跟住音樂，開心就得！',dance:1},
+ d3:{n:'踏步舉手',w:'踏步，輪流舉手',ph:560,k:[{la:20,ra:20,s:'左手舉高'},{kl:18,la:160,ra:20,s:'左手舉高'},{la:20,ra:20,s:'右手舉高'},{kr:18,la:20,ra:160,s:'右手舉高'}],t:'膊頭唔舒服就舉到膊頭咁高。',dance:1}
+};
+const SETS={
+ quick:{n:'3 分鐘',l:['m1','m3','m4','m8'],s:[30,45,60]},
+ full:{n:'八段錦全套',l:['m1','m2','m3','m4','m5','m6','m7','m8','end'],s:[40,55,70]},
+ dance:{n:'跟音樂踏步',l:['d1','d2','d3','d1'],s:[30,45,60]}
+};
+const FU=[['福','福氣滿滿'],['祿','步步高升'],['壽','長命百歲'],['喜','開開心心'],['財','財源廣進'],['安','出入平安'],['康','身體健康'],['樂','知足常樂']];
+const TIPS=['飯後散步十分鐘，有研究話對控制血糖有幫助。','每坐一個鐘，起身郁吓行吓。','早上曬下太陽，對骨骼同心情都好。','飲水唔好等到口渴先飲。','郁身之前熱吓身，關節會舒服啲。','練平衡可以減少跌親，八段錦同太極都有幫助。','約朋友一齊做運動，更容易堅持。','瞓得好都係養生，盡量定時瞓覺。','落樓梯要扶扶手，唔好趕。','食飯七分飽，多啲菜少啲鹽。'];
+const TITLES=[[0,'養生新手'],[5,'養生學徒'],[15,'養生達人'],[30,'養生高手'],[60,'養生宗師']];
+const YI=['八段錦','散步','飲暖水','曬太陽','見朋友','早瞓','伸展'];
+const JI=['久坐','熬夜','發脾氣','飲凍嘢'];
+const WD=['日','一','二','三','四','五','六'];
+
+/* ---------- figure ---------- */
+const NS='http://www.w3.org/2000/svg';
+function mkFig(svg){
+ svg.innerHTML=`<circle cx="150" cy="60" r="34" fill="#f2c14e" opacity=".35"/><rect x="0" y="200" width="200" height="20" fill="#9e0b22"/><ellipse cx="100" cy="202" rx="44" ry="5" fill="#000" opacity=".2"/>`;
+ const g={},add=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+ const L=c=>({stroke:c,'stroke-width':10,'stroke-linecap':'round',fill:'none'});
+ g.t1=add('line',L('#2a1a1a'));g.t2=add('line',L('#2a1a1a'));g.s1=add('line',L('#2a1a1a'));g.s2=add('line',L('#2a1a1a'));
+ g.body=add('line',{stroke:'#f2c14e','stroke-width':28,'stroke-linecap':'round'});
+ g.b1=add('circle',{r:2.4,fill:'#9e0b22'});g.b2=add('circle',{r:2.4,fill:'#9e0b22'});
+ g.u1=add('line',L('#f2c14e'));g.u2=add('line',L('#f2c14e'));g.f1=add('line',L('#f6cfae'));g.f2=add('line',L('#f6cfae'));
+ g.h1=add('circle',{r:5.5,fill:'#f6cfae'});g.h2=add('circle',{r:5.5,fill:'#f6cfae'});
+ g.head=add('circle',{r:15,fill:'#f6cfae'});g.hair=add('path',{fill:'#cfcfd4'});
+ g.e1=add('circle',{r:1.8,fill:'#2a1a1a'});g.e2=add('circle',{r:1.8,fill:'#2a1a1a'});g.mo=add('path',{stroke:'#b5523b','stroke-width':1.8,fill:'none','stroke-linecap':'round'});
+ return g;
+}
+function line(e,a,b){e.setAttribute('x1',a[0]);e.setAttribute('y1',a[1]);e.setAttribute('x2',b[0]);e.setAttribute('y2',b[1])}
+function at(e,p){e.setAttribute('cx',p[0]);e.setAttribute('cy',p[1])}
+function pose(g,p){
+ const D=Math.PI/180,G=200,hy=G-70+p.sq-p.lift,hc=[100,hy],ln=p.lean*D,c=Math.cos(ln),s=Math.sin(ln);
+ const rot=v=>[v[0]*c-v[1]*s,v[0]*s+v[1]*c],add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+ const leg=(hx,fx,k,side)=>{const h=[hx,hy];let kn,f;
+  if(k>0.5){kn=[hx+side*3,hy+35-k*1.3];f=[kn[0],kn[1]+35]}
+  else{f=[fx,G-p.lift];const dx=f[0]-h[0],dy=f[1]-h[1],d=Math.hypot(dx,dy),m=[(h[0]+f[0])/2,(h[1]+f[1])/2];
+   if(d>=70)kn=m;else{const o=Math.sqrt(1225-d*d/4);let px=-dy/d,py=dx/d;if(px*side<0){px=-px;py=-py}kn=[m[0]+px*o,m[1]+py*o]}}
+  return[h,kn,f]};
+ const [h1,k1,f1]=leg(92,80,p.kl,-1),[h2,k2,f2]=leg(108,120,p.kr,1);
+ line(g.t1,h1,k1);line(g.s1,k1,f1);line(g.t2,h2,k2);line(g.s2,k2,f2);
+ const Lt=54-p.bow,sc=[hc[0]+s*Lt,hc[1]-c*Lt];
+ line(g.body,add(hc,rot([0,-4])),add(sc,rot([0,8])));
+ at(g.b1,add(sc,rot([0,14])));at(g.b2,add(sc,rot([0,26])));
+ const arm=(sh,a,e,side,u,f,h)=>{const dir=ang=>rot([side*Math.sin(ang*D),Math.cos(ang*D)]),el=add(sh,dir(a).map(v=>v*29)),hd=add(el,dir(a-e).map(v=>v*27));line(u,sh,el);line(f,el,hd);at(h,hd)};
+ arm(add(sc,rot([-16,4])),p.la,p.le,-1,g.u1,g.f1,g.h1);arm(add(sc,rot([16,4])),p.ra,p.re,1,g.u2,g.f2,g.h2);
+ const hd=add(sc,rot([0,-20]));at(g.head,hd);
+ g.hair.setAttribute('d',`M${hd[0]-15.5} ${hd[1]+1} A15.5 15.5 0 0 1 ${hd[0]+15.5} ${hd[1]+1} Q${hd[0]} ${hd[1]-9} ${hd[0]-15.5} ${hd[1]+1}Z`);
+ const fx=hd[0]+p.head;at(g.e1,[fx-5,hd[1]+2]);at(g.e2,[fx+5,hd[1]+2]);
+ g.mo.setAttribute('d',`M${fx-4} ${hd[1]+8} Q${fx} ${hd[1]+11} ${fx+4} ${hd[1]+8}`);
+}
+const full=(m,k)=>Object.assign({},P0,m.b||{},k);
+function lerp(a,b,t){const o={};for(const k in P0)o[k]=a[k]+(b[k]-a[k])*t;return o}
+function Anim(svg){this.g=mkFig(svg);this.m=null;this.raf=0}
+Anim.prototype.play=function(m,onCue){cancelAnimationFrame(this.raf);this.m=m;this.t0=performance.now();this.last=-1;this.paused=0;this.off=0;const self=this;
+ const step=now=>{if(self.paused){self.raf=requestAnimationFrame(step);return}const t=(now-self.t0-self.off)/m.ph,i=Math.floor(t)%m.k.length,f=t-Math.floor(t),e=.5-.5*Math.cos(Math.PI*f);
+  const a=full(m,m.k[i]),b=full(m,m.k[(i+1)%m.k.length]);pose(self.g,lerp(a,b,e));
+  const ci=(i+1)%m.k.length;if(ci!==self.last){self.last=ci;onCue&&onCue(m.k[ci].s)}
+  self.raf=requestAnimationFrame(step)};this.raf=requestAnimationFrame(step)};
+Anim.prototype.stop=function(){cancelAnimationFrame(this.raf)};
+Anim.prototype.still=function(m,i){pose(this.g,full(m,m.k[i]))};
+
+/* ---------- sound ---------- */
+let AC=null,musicOn=true,mT=null,mStep=0,mNext=0;
+const SC=[261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99];
+const MEL=[5,4,3,4,5,7,6,5,4,3,2,3,4,5,4,3,2,3,4,6,5,4,3,2,3,2,0,1,2,3,2,0];
+function tone(f,t,v,d,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}
+function audio(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume();return true}catch(e){return false}}
+function music(bpm){musicStop();if(!audio())return;mNext=AC.currentTime+.15;mStep=0;const fast=bpm>90;
+ mT=setInterval(()=>{while(mNext<AC.currentTime+.35){if(musicOn){const n=MEL[mStep%MEL.length];tone(SC[n],mNext,.09,fast?.5:1.4);if(mStep%4===0)tone(SC[[0,3,4,0][(mStep/4|0)%4]]/2,mNext,.08,fast?.9:2.4,'sine');if(fast)tone(1300,mNext,.05,.06,'sine')}mNext+=60/bpm;mStep++}},100)}
+function musicStop(){clearInterval(mT);mT=null}
+function gong(){if(!audio()||!musicOn)return;const t=AC.currentTime;tone(196,t,.22,2.6,'sine');tone(294,t,.08,2,'sine')}
+
+/* ---------- state ---------- */
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}sync(key(new Date()))}
+function day(k){return S.log[k]||(S.log[k]={done:false,walk:0})}
+function sessionsTotal(){return Object.values(S.log).filter(l=>l.done).length}
+function weekDays(){const t=new Date(),mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));return[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d})}
+function weekStats(){let min=0,days=0;for(const d of weekDays()){const l=S.log[key(d)];if(!l)continue;if(l.done){days++;min+=l.mins||5}min+=l.walk||0}return{min,days}}
+function lastDone(){const k=Object.keys(S.log).filter(k=>S.log[k].done).sort().pop();return k?new Date(k+'T12:00'):null}
+
+const hero=new Anim($('heroFig')),sessA=new Anim($('sessFig'));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function show(id){for(const s of document.querySelectorAll('section'))s.classList.toggle('hide',s.id!==id);scrollTo(0,0);
+ if(id!=='sess'){sessA.stop();musicStop();clearInterval(tick)}
+ if(id==='home'){renderHome();reduce?hero.still(M.m1,1):hero.play(M.m1)}else hero.stop()}
+
+function renderHome(){
+ const now=new Date(),k=key(now),dl=day(k),seed=now.getFullYear()*400+now.getMonth()*31+now.getDate();
+ $('calHd').textContent=now.getFullYear()+' 年 '+(now.getMonth()+1)+' 月　星期'+WD[now.getDay()];
+ $('calDay').textContent=now.getDate();
+ let lu='';try{const ps=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{month:'long',day:'numeric'}).formatToParts(now),mo=(ps.find(x=>x.type==='month')||{}).value||'',dd=+((ps.find(x=>x.type==='day')||{}).value||0),N='一二三四五六七八九十';
+ const dz=dd<=10?'初'+N[dd-1]:dd<20?'十'+N[dd-11]:dd===20?'二十':dd<30?'廿'+N[dd-21]:'三十';lu=mo&&dd?'農曆 '+mo+dz:''}catch(e){}
+ $('calLunar').textContent=lu;
+ $('yi').textContent=YI[seed%YI.length]+'\n'+(YI[seed%YI.length]==='八段錦'?'散步':'八段錦');
+ $('yi').style.whiteSpace='pre-line';$('ji').textContent=JI[seed%JI.length];
+ const h=now.getHours(),g=h<12?'早晨':h<18?'午安':'晚安',nm=S.name?'，'+S.name:'';
+ const ld=lastDone(),gap=ld?Math.round((now-ld)/864e5):0;
+ $('hello').textContent=dl.done?g+nm+'！今日已經做咗，好叻呀！想再做多次都得。':ld&&gap>2?g+nm+'！歡迎返嚟，今日做 3 分鐘就夠喇。':!ld?g+nm+'！跟住公仔做，好簡單㗎。':g+nm+'！今日都一齊郁吓啦。';
+ $('quickBtn').textContent=dl.done?'再做 3 分鐘':'今日只要 3 分鐘';
+ $('fuGrid').innerHTML=FU.map(([c])=>`<div class="${S.cards.includes(c)?'got':''}">${c}</div>`).join('');
+ $('fuPts').textContent=S.fu||0;
+ const n=sessionsTotal();let ti=0;for(let i=0;i<TITLES.length;i++)if(n>=TITLES[i][0])ti=i;
+ $('title').textContent=TITLES[ti][1];
+ $('titleNext').textContent=TITLES[ti+1]?'再做 '+(TITLES[ti+1][0]-n)+' 次升「'+TITLES[ti+1][1]+'」':'最高級數，勁！';
+ $('week').innerHTML=weekDays().map(d=>{const l=S.log[key(d)]||{},c=(l.done?' done':'')+(key(d)===k?' today':'');return`<div class="day${c}"><small>${WD[d.getDay()]}</small><b>${l.done?'福':d.getDate()}</b><small>${l.walk?'行'+l.walk+"'":'&nbsp;'}</small></div>`}).join('');
+ const w=weekStats();$('wkMin').textContent=w.min;$('wkDays').textContent=w.days;$('wkBar').style.width=Math.min(100,w.min/150*100)+'%';
+ $('walkToday').textContent=dl.walk||0;$('nameIn').value=S.name;
+ for(const b of document.querySelectorAll('[data-lvl]')){const on=+b.dataset.lvl===S.level;b.style.background=on?'var(--red)':'';b.style.color=on?'#fff':''}
+}
+
+/* ---------- session ---------- */
+let R=null,tick=null,pending=null;
+function begin(set,easy){const st=SETS[set],lv=easy?Math.max(0,S.level-1):S.level;
+ R={set,list:st.l,secs:st.s[lv],i:0,t0:Date.now(),skip:0,paused:false};show('sess');
+ music(set==='dance'?107:72);step()}
+function step(){clearInterval(tick);const id=R.list[R.i],m=M[id];
+ $('prog').innerHTML=R.list.map((_,i)=>`<i class="${i<=R.i?'on':''}"></i>`).join('');
+ $('mvName').textContent=m.n;$('mvWhy').textContent=m.w;$('mvTip').textContent=m.t;
+ $('mvWarn').textContent=m.x||'';$('mvWarn').classList.toggle('hide',!m.x);
+ R.left=id==='end'?Math.min(30,R.secs):R.secs;$('left').textContent=R.left;
+ sessA.play(m,s=>$('cue').textContent=s);
+ tick=setInterval(()=>{if(R.paused)return;R.left--;$('left').textContent=Math.max(0,R.left);if(R.left<=0)next()},1000)}
+function next(){gong();R.i++;if(R.i>=R.list.length)finish();else step()}
+function finish(){clearInterval(tick);const d=day(key(new Date())),mins=Math.max(1,Math.round((Date.now()-R.t0)/60000));
+ d.done=true;d.mins=(d.mins||0)+mins;save();
+ $('fbTitle').textContent='做完喇，好叻呀！';
+ $('fbSub').textContent='今次做咗 '+mins+' 分鐘'+(R.skip?'，跳過咗 '+R.skip+' 個都唔緊要。':'，全部做齊！');show('fb')}
+
+function packet(){
+ const miss=FU.filter(([c])=>!S.cards.includes(c)),pool=miss.length&&Math.random()<.75?miss:FU,[c,ph]=pool[Math.floor(Math.random()*pool.length)];
+ const isNew=!S.cards.includes(c);if(isNew)S.cards.push(c);
+ let pts=10+Math.floor(Math.random()*3)*5,msg=isNew?'集到新嘅「'+c+'」字卡！仲差 '+(8-S.cards.length)+' 張。':'呢張已經有喇，福氣加倍！';
+ if(!isNew)pts+=5;
+ if(S.cards.length>=8){S.round=(S.round||0)+1;pts+=88;msg='八福臨門！你集齊咗全部八張，送你 88 福氣！新一輪又可以再集。';S.cards=[]}
+ S.fu=(S.fu||0)+pts;save();
+ pending={c,ph,pts,msg,tip:TIPS[Math.floor(Math.random()*TIPS.length)]};
+ $('pk').classList.remove('opened');$('after').classList.add('hide');$('pkLbl').textContent='撳一下開紅包';
+ $('pkTitle').textContent='送你一封紅包'+(S.name?'，'+S.name:'')+'！';show('packet')}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='quickBtn'){audio();pending={set:'quick'};show('check')}
+ else if(b.dataset.start){audio();pending={set:b.dataset.start};show('check')}
+ else if(b.id==='walkOpt')$('walkCard').scrollIntoView({behavior:reduce?'auto':'smooth'});
+ else if(b.dataset.go)show(b.dataset.go);
+ else if(b.dataset.feel){if(b.dataset.feel==='bad')show('rest');else begin(pending&&pending.set||'quick',b.dataset.feel==='meh')}
+ else if(b.id==='pauseBtn'){R.paused=!R.paused;b.textContent=R.paused?'繼續':'暫停';if(R.paused){sessA.paused=1;sessA.ps=performance.now();musicStop()}else{sessA.off+=performance.now()-sessA.ps;sessA.paused=0;music(R.set==='dance'?107:72)}}
+ else if(b.id==='musicBtn'){musicOn=!musicOn;b.textContent='音樂：'+(musicOn?'開':'關')}
+ else if(b.id==='skipBtn'){R.skip++;next()}
+ else if(b.id==='quitBtn'){if(R.i>=2)finish();else show('home')}
+ else if(b.dataset.fb){const f=b.dataset.fb;day(key(new Date())).feel=f;
+  if(f==='easy'&&S.level<2)S.level++;else if(f==='hard'&&S.level>0)S.level--;save();packet()}
+ else if(b.id==='openBtn'){const p=pending;$('pzCh').textContent=p.c;$('pzPh').textContent=p.ph;$('pzPt').textContent='福氣 +'+p.pts;
+  $('pk').classList.add('opened');$('pkLbl').textContent='身體健康　福壽綿長';$('pkMsg').textContent=p.msg;$('pkTip').textContent=p.tip;
+  if(audio()&&musicOn){const t=AC.currentTime;[5,6,7,8].forEach((n,i)=>tone(SC[n],t+i*.12,.12,.9))}
+  setTimeout(()=>$('after').classList.remove('hide'),reduce?0:900)}
+ else if(b.dataset.walk){const d=day(key(new Date()));d.walk=(d.walk||0)+ +b.dataset.walk;save();renderHome()}
+ else if(b.id==='walkUndo'){const d=day(key(new Date()));d.walk=Math.max(0,(d.walk||0)-10);save();renderHome()}
+ else if(b.dataset.lvl){S.level=+b.dataset.lvl;save();renderHome()}
+});
+$('nameIn').addEventListener('change',e=>{S.name=e.target.value.trim().slice(0,12);save();renderHome()});
+
+/* ---------- sync between devices ---------- */
+let DB=null,UID=null;
+function sync(k){if(!DB)return;try{DB.doc('data/users/'+UID+'/days/'+k).set(Object.assign({},S.log[k]||{}));DB.doc('data/users/'+UID+'/prefs/me').set({name:S.name,level:S.level,fu:S.fu||0,cards:S.cards.slice(),round:S.round||0})}catch(e){}}
+(async()=>{try{
+ if(!window.claude||!claude.use)return;
+ const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+ const id=await user.id();if(!id)return;DB=db;UID=id;
+ const[days,pref]=await Promise.all([db.collection('data/users/'+id+'/days').get(),db.doc('data/users/'+id+'/prefs/me').get()]);
+ if(!days.metadata?.fromCache)for(const s of days.docs){const v=s.data(),l=S.log[s.id];S.log[s.id]=l?{done:l.done||v.done,walk:Math.max(l.walk||0,v.walk||0),mins:Math.max(l.mins||0,v.mins||0),feel:l.feel||v.feel}:Object.assign({},v)}
+ if(pref.exists){const p=pref.data();if(!S.name&&p.name)S.name=p.name;if(typeof p.level==='number')S.level=p.level;
+  if((p.fu||0)>(S.fu||0)){S.fu=p.fu;S.cards=Array.isArray(p.cards)?p.cards.slice():S.cards;S.round=p.round||0}}
+ try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+ $('syncNote').textContent='紀錄已經儲存好，換部機都睇到。';
+ if(!$('home').classList.contains('hide'))renderHome();
+}catch(e){}})();
+
+show('home');
+}
+</script>
+</body>
+</html>
